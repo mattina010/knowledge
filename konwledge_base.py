@@ -5,7 +5,7 @@ import os
 import  config_data as config
 import  hashlib
 from langchain_chroma import Chroma
-from langchain_community.embeddings import DashScopeEmbeddings
+from langchain_openai import OpenAIEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from datetime import datetime
 
@@ -50,7 +50,7 @@ class KnowledgeBaseService(object):
 
         self.chroma=Chroma(          # 向量存储的示例 Chroma向量库对象
             collection_name=config.collection_name,      #数据库表名
-            embedding_function=DashScopeEmbeddings(model="text-embedding-v4"),
+            embedding_function=OpenAIEmbeddings(model=config.embedding_model_name),
             persist_directory=config.persist_directory,   #数据库本地存储文件夹
         )      # 向量存储的实例，Chroma向量库对象
         self.spliter=RecursiveCharacterTextSplitter(  # 文本分割器的对象

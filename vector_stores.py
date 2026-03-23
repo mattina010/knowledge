@@ -19,8 +19,8 @@ class VectorStoreService(object):
             return self.vector_store.as_retriever(search_kwargs={"k": config.similarity_threshold})
 
 if __name__ =='__main__':
-        from langchain_community.embeddings import DashScopeEmbeddings
-        retriever= VectorStoreService(DashScopeEmbeddings(model="text-embedding-v4")).get_retriever()
+    from langchain_openai import OpenAIEmbeddings
+    retriever= VectorStoreService(OpenAIEmbeddings(model=config.embedding_model_name)).get_retriever()
 
-        res= retriever.invoke("我的身高180，尺码推荐")
-        print(res)
+    res= retriever.invoke("我的身高180，尺码推荐")
+    print(res)

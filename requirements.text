@@ -9,8 +9,10 @@ python-multipart>=0.0.9
 langchain>=0.1.20,<0.2.0
 # LangChain核心底层组件（链结构、消息体、运行时调度）
 langchain-core>=0.1.52,<0.2.0
-# LangChain社区集成组件（通义千问大模型、嵌入模型封装）
+# LangChain社区集成组件
 langchain-community>=0.0.38,<0.1.0
+# LangChain OpenAI 集成（ChatOpenAI、OpenAIEmbeddings）
+langchain-openai>=0.1.8,<0.2.0
 # LangChain与Chroma向量库的专用集成包
 langchain-chroma>=0.1.2
 # LangChain文本分割器独立包（RecursiveCharacterTextSplitter依赖）
@@ -22,9 +24,9 @@ chromadb>=0.4.24,<0.5.0
 # 向量计算、数值处理基础依赖（锁定兼容版本，避免2.0+兼容性问题）
 numpy>=1.24.0,<2.0.0
 
-# ===================== 阿里云通义千问SDK与网络依赖 =====================
-# 阿里云DashScope官方SDK（通义千问qwen3-max、text-embedding-v4嵌入模型）
-dashscope>=1.20.0
+# ===================== OpenAI SDK与网络依赖 =====================
+# OpenAI官方SDK（GPT模型、Embedding模型）
+openai>=1.35.0
 # 异步网络请求依赖（大模型流式输出、嵌入模型调用必备）
 aiohttp>=3.9.0
 # 基础网络请求依赖
@@ -36,7 +38,7 @@ urllib3>=2.0.7,<3.0.0
 pydantic>=2.5.0,<3.0.0
 # Token计数与文本标准化（LangChain文本分割、大模型输入校验依赖）
 tiktoken>=0.6.0
-# 环境变量管理（安全存储DASHSCOPE_API_KEY，避免密钥硬编码）
+# 环境变量管理（安全存储OPENAI_API_KEY，避免密钥硬编码）
 python-dotenv>=1.0.1
 # 加密哈希增强（MD5去重功能全环境兼容保障）
 pycryptodome>=3.20.0
@@ -58,3 +60,8 @@ markdown>=3.5.2
 anyio>=4.2.0
 # 结构化日志管理（调试、问题排查更方便）
 loguru>=0.7.2
+
+# ===================== 深度 rerank（cross-encoder） =====================
+# 用于本地 deep rerank：CrossEncoderReranker + HuggingFaceCrossEncoder
+sentence-transformers>=2.6.0,<3.0.0; python_version < "3.13"
+torch>=2.2.0; python_version < "3.13"

@@ -7,7 +7,7 @@
 > 模型prompt再生成注入  
 - 支持 **会话历史查看**，流式思维链输出
 > 实现长时记忆，模型可根据历史信息回答，再续前缘
-- 技术栈：Python / Streamlit / LangChain / Chroma / Embeddings / Qwen ChatModel
+- 技术栈：Python / Streamlit / LangChain / Chroma / OpenAI Embeddings / OpenAI ChatModel
 
 ---
 
@@ -23,7 +23,7 @@
 ### 2) 智能客服（RAG Chat）
 - Streamlit Chat UI
 - 显示历史消息（session_state）
-- LangChain 链式调用：`Retrieval -> Prompt -> LLM -> Output`
+- 多层推理链路：Router（小模型）-> Retriever（embedding）-> Reranker（cross-encoder）-> Generator（大模型）-> Validator（小模型）
 - 支持 **流式输出**
 - 支持 **消息历史文件存储**（FileChatMessageHistory）
 
@@ -75,27 +75,29 @@ KnowledgeBase-RAG-LLM-System/
 
 
 ### 1) 安装依赖
-> pip install -r requirements.txt
+> pip install -r requirements.text
 
 - 终端运行，建议虚拟环境加载，自行添加清华镜像源加速
+- 若需要启用 deep rerank（sentence-transformers/torch），建议使用 Python 3.10/3.11（Python 3.13 下 torch 可能无可用安装包）。
 ---
 
 ## ⚙️ 配置说明
 
 - config_data.py 中包含核心配置，可手动修改模型配置、chunk大小...
-- 默认text-embedding-v4及qwen3-max
-- 注意，DashScope/通义千问相关的 API Key（例如 DASHSCOPE_API_KEY）需要系统环境变量中先行配置。
+- 默认 text-embedding-3-small 及 gpt-4o-mini
+- Router / Generator / Validator 三层模型名称可在 config_data.py 中独立配置
+- 注意，OpenAI 相关的 API Key（例如 OPENAI_API_KEY）需要系统环境变量中先行配置。
 
 ---
 
 ## 🚀 快速运行
 ### 1) 启动知识库上传服务
-> streamlit run app_upload.py
+> streamlit run app_file_uploader.py
 
 - 打开页面后上传 .txt 文件即可写入向量库。
 
 ### 2) 启动智能客服（RAG Chat）
-> streamlit run app_chat.py
+> streamlit run app_qa.py
 
 - 输入问题后，会先检索知识库，再结合检索内容由模型生成回答（支持流式输出 | 历史记忆)
 
@@ -119,7 +121,7 @@ KnowledgeBase-RAG-LLM-System/
 
 ---
 ## ✨ 优化方向（仅供参考）
-- 采用深度rerank，可自行添加langchain框架中的EGE rerank模块，回答更精准
+- 采用深度 rerank（cross-encoder，可自动重排召回结果），回答更精准（当前实现默认使用 `BAAI/bge-reranker-v2-m3`）
 - 页面优化：streamlit内置许多功能，可按需丰富UI
 - 思维链 -> 思维树 ？
 - 单模型 -> 多模型 ？ 比如豆包的多层推理架构，多模型混合输出？
@@ -141,4 +143,4 @@ KnowledgeBase-RAG-LLM-System/
 - Streamlit
 - LangChain
 - Chroma / chromadb
-- Aliyun Bai / qwen
+- OpenAI
