@@ -13,6 +13,8 @@ langchain-core>=0.1.52,<0.2.0
 langchain-community>=0.0.38,<0.1.0
 # LangChain OpenAI 集成（ChatOpenAI、OpenAIEmbeddings）
 langchain-openai>=0.1.8,<0.2.0
+# LangChain Ollama 集成（ChatOllama，调用本地 Ollama 模型）
+langchain-ollama>=0.1.0
 # LangChain与Chroma向量库的专用集成包
 langchain-chroma>=0.1.2
 # LangChain文本分割器独立包（RecursiveCharacterTextSplitter依赖）
@@ -21,8 +23,8 @@ langchain-text-splitters>=0.0.2
 # ===================== 向量数据库与数值计算 =====================
 # Chroma本地持久化向量数据库
 chromadb>=0.4.24,<0.5.0
-# 向量计算、数值处理基础依赖（锁定兼容版本，避免2.0+兼容性问题）
-numpy>=1.24.0,<2.0.0
+# 向量计算、数值处理基础依赖（使用较新版本确保有预编译 wheel）
+numpy>=1.26.0
 
 # ===================== OpenAI SDK与网络依赖 =====================
 # OpenAI官方SDK（GPT模型、Embedding模型）
@@ -46,6 +48,8 @@ pycryptodome>=3.20.0
 # ===================== 可选优化依赖（推荐安装，扩展功能+体验优化） =====================
 # 图片处理（README截图、界面图片展示、后续功能扩展）
 pillow>=10.2.0
+# 图片OCR（需要系统已安装 tesseract 可执行程序）
+pytesseract>=0.3.10
 # 进度条与终端交互美化
 tqdm>=4.66.0
 # PDF文档解析（后续扩展支持PDF文件上传入库）
@@ -65,3 +69,13 @@ loguru>=0.7.2
 # 用于本地 deep rerank：CrossEncoderReranker + HuggingFaceCrossEncoder
 sentence-transformers>=2.6.0,<3.0.0; python_version < "3.13"
 torch>=2.2.0; python_version < "3.13"
+
+# ===================== Hybrid Retriever（BM25） =====================
+rank-bm25>=0.2.2
+
+# ===================== 长期记忆（mem0） =====================
+mem0ai>=0.1.95
+
+# ===================== 四层记忆系统 =====================
+# Redis：短期原始会话主存储
+redis>=5.0.0

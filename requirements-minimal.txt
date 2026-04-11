@@ -1,0 +1,48 @@
+# ===================== 最小可用依赖（无编译依赖，直接用预编译 wheel） =====================
+# 核心 Web UI
+streamlit>=1.35.0
+python-multipart>=0.0.9
+
+# LangChain 核心
+langchain>=0.1.20
+langchain-core>=0.1.52
+langchain-community>=0.0.38
+langchain-openai>=0.1.8
+langchain-chroma>=0.1.2
+
+# 向量库
+chromadb>=0.4.24
+
+# OpenAI SDK
+openai>=1.35.0
+
+# 网络与工具
+aiohttp>=3.9.0
+requests>=2.31.0
+pydantic>=2.5.0
+tiktoken>=0.6.0
+python-dotenv>=1.0.1
+
+# 文件处理（无编译）
+pillow>=10.2.0
+pypdf>=4.0.0
+
+# 数据库与密码哈希
+SQLAlchemy>=2.0.0
+pymysql>=1.1.0
+passlib[bcrypt]>=1.7.4
+
+# ===================== LlamaIndex 检索核心（替代 LangChain 向量检索） =====================
+llama-index>=0.11.0
+llama-index-vector-stores-chroma>=0.1.0
+
+# LlamaIndex Reranker（可选）
+llama-index-postprocessor-cohere-rerank>=0.2.0
+llama-index-postprocessor-huggingface-rerank>=0.2.0
+
+# BM25（LlamaIndex 内部使用）
+rank-bm25>=0.2.2
+
+# 四层记忆系统
+redis>=5.0.0
+
